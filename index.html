@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#E8837A">
+<meta name="description" content="Rituels, pensées apaisantes et ancrages pour les parents d'enfants autistes ou TDA/H avec troubles du comportement">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Manuel Lumière">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Petit Manuel de Lumière</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --rose: #E8837A;
+  --rose-light: #F5C4BF;
+  --rose-pale: #FDF0EF;
+  --or: #D4A043;
+  --or-light: #F0D090;
+  --or-pale: #FEFAF3;
+  --vert: #6B9E7A;
+  --vert-light: #BDD9C5;
+  --vert-pale: #F1F8F3;
+  --bleu: #7A9EC4;
+  --bleu-light: #BDD2E8;
+  --bleu-pale: #F0F5FA;
+  --violet: #9B7DB8;
+  --violet-light: #D5C3E8;
+  --violet-pale: #F6F2FB;
+  --fond: #FFFCF8;
+  --texte: #3A3230;
+  --texte-doux: #7A6E6B;
+  --bordure: #EDE5DF;
+  --blanc: #FFFFFF;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* ─── COUVERTURE ─── */
+.couverture {
+  text-align: center;
+  padding: calc(2rem + var(--safe-top)) 1.5rem 2rem;
+  background: linear-gradient(170deg, #FDF6F0 0%, #FDF0EF 45%, #F8EDDA 100%);
+  border-bottom: 1px solid var(--bordure);
+  position: relative;
+  overflow: hidden;
+}
+
+.couverture::before, .couverture::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.couverture::before {
+  width: 220px; height: 220px;
+  top: -50px; left: -50px;
+  background: radial-gradient(circle, rgba(232,131,122,0.13) 0%, transparent 70%);
+}
+.couverture::after {
+  width: 200px; height: 200px;
+  bottom: -40px; right: -40px;
+  background: radial-gradient(circle, rgba(212,160,67,0.13) 0%, transparent 70%);
+}
+
+.soleil-couverture { display: block; margin: 0 auto 1rem; }
+
+.titre-app {
+  font-family: 'Lora', serif;
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  font-weight: 600;
+  color: var(--rose);
+  line-height: 1.25;
+  margin-bottom: 0.35rem;
+}
+
+.sous-titre-app {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--or);
+  margin-bottom: 1.2rem;
+  line-height: 1.5;
+}
+
+.badge-public {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255,255,255,0.85);
+  border: 1px solid var(--bordure);
+  border-radius: 50px;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.82rem;
+  color: var(--texte-doux);
+  backdrop-filter: blur(4px);
+  line-height: 1.4;
+}
+
+/* ─── INSTALL BANNER ─── */
+.install-banner {
+  display: none;
+  align-items: center;
+  gap: 0.8rem;
+  background: var(--or-pale);
+  border: 1px solid var(--or-light);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin: 0.8rem 1rem 0;
+  font-size: 0.82rem;
+  color: var(--texte);
+}
+
+.install-banner.visible { display: flex; }
+
+.btn-install {
+  margin-left: auto;
+  flex-shrink: 0;
+  background: var(--or);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 0.35rem 0.9rem;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-fermer-banner {
+  background: none;
+  border: none;
+  color: var(--texte-doux);
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ─── NAVIGATION ─── */
+.nav-fixe {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,252,248,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--bordure);
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.nav-fixe::-webkit-scrollbar { display: none; }
+
+.btn-nav {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  border: 1.5px solid var(--bordure);
+  background: var(--blanc);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--texte-doux);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.btn-nav:hover { background: var(--fond); }
+.btn-nav.actif { color: white; border-color: transparent; }
+
+/* ─── CONTENU ─── */
+.contenu {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 1rem calc(2rem + var(--safe-bottom));
+}
+
+.chapitre { display: none; padding-top: 1.4rem; animation: fadeIn 0.25s ease; }
+.chapitre.visible { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── TITRES ─── */
+.titre-chapitre {
+  font-family: 'Lora', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.intro-chapitre {
+  font-size: 0.88rem;
+  color: var(--texte-doux);
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 1.3rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--texte-doux);
+  margin: 1.4rem 0 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--bordure);
+}
+
+/* ─── CARTES ─── */
+.carte {
+  border-radius: 16px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 0.9rem;
+  border: 1px solid transparent;
+}
+
+.carte-rose { background: var(--rose-pale); border-color: var(--rose-light); }
+.carte-or   { background: var(--or-pale);   border-color: var(--or-light);   }
+.carte-vert { background: var(--vert-pale);  border-color: var(--vert-light);  }
+.carte-bleu { background: var(--bleu-pale);  border-color: var(--bleu-light);  }
+.carte-violet { background: var(--violet-pale); border-color: var(--violet-light); }
+
+.carte-titre {
+  font-family: 'Lora', serif;
+  font-size: 0.97rem;
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.carte-rose .carte-titre   { color: #C0504A; }
+.carte-or .carte-titre     { color: #8A6010; }
+.carte-vert .carte-titre   { color: #3A6A48; }
+.carte-bleu .carte-titre   { color: #3A6080; }
+.carte-violet .carte-titre { color: #6A4A88; }
+
+.carte p {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--texte);
+}
+
+/* ─── ÉTAPES ─── */
+.etapes { list-style: none; margin-top: 0.5rem; }
+.etapes li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--texte);
+  margin-bottom: 0.45rem;
+}
+
+.num {
+  flex-shrink: 0;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-top: 2px;
+  color: white;
+}
+.carte-rose .num   { background: var(--rose); }
+.carte-or .num     { background: var(--or); }
+.carte-vert .num   { background: var(--vert); }
+.carte-bleu .num   { background: var(--bleu); }
+.carte-violet .num { background: var(--violet); }
+
+/* ─── PENSÉES ─── */
+.pensee {
+  border-radius: 16px;
+  padding: 1.3rem 1.4rem;
+  margin-bottom: 0.9rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.pensee::before {
+  content: '✦';
+  position: absolute;
+  top: 0.7rem; left: 0.9rem;
+  font-size: 0.65rem;
+  opacity: 0.35;
+}
+.pensee::after {
+  content: '✦';
+  position: absolute;
+  bottom: 0.7rem; right: 0.9rem;
+  font-size: 0.65rem;
+  opacity: 0.35;
+}
+
+.pensee-texte {
+  font-family: 'Lora', serif;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 0.5rem;
+}
+
+.pensee-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ─── ANCRAGES ─── */
+.ancrage {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding: 0.95rem 1.1rem;
+  border-radius: 14px;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--bordure);
+  background: var(--blanc);
+}
+
+.ancrage-ico {
+  font-size: 1.7rem;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.ancrage-titre {
+  font-family: 'Lora', serif;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--texte);
+  margin-bottom: 0.25rem;
+}
+
+.ancrage-desc {
+  font-size: 0.83rem;
+  color: var(--texte-doux);
+  line-height: 1.6;
+}
+
+.tags { margin-top: 0.4rem; }
+.tag {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-right: 0.25rem;
+}
+.tag-matin  { background: #FEF3D0; color: #7A5500; }
+.tag-soir   { background: var(--violet-light); color: #50308A; }
+.tag-crise  { background: var(--rose-light); color: #882A20; }
+.tag-toujours { background: var(--vert-light); color: #2A5A38; }
+
+/* ─── ACCORDÉON ─── */
+.accordeon {
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  margin-bottom: 0.7rem;
+  overflow: hidden;
+  background: var(--blanc);
+}
+
+.acc-entete {
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Lora', serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--texte);
+  transition: background 0.2s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.acc-entete:hover { background: var(--fond); }
+.acc-entete:active { background: var(--rose-pale); }
+
+.acc-fleche {
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+  color: var(--texte-doux);
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+}
+.acc-fleche.tourne { transform: rotate(180deg); }
+
+.acc-corps {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.25s ease;
+  padding: 0 1rem;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--texte);
+}
+.acc-corps.ouvert {
+  max-height: 800px;
+  padding-bottom: 1rem;
+  padding-top: 0.2rem;
+}
+
+/* ─── RESPIRATION ─── */
+.resp-widget {
+  background: var(--blanc);
+  border: 1px solid var(--bleu-light);
+  border-radius: 16px;
+  padding: 1.3rem 1.2rem;
+  text-align: center;
+  margin-bottom: 0.9rem;
+}
+
+.resp-titre {
+  font-family: 'Lora', serif;
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--bleu);
+  margin-bottom: 0.2rem;
+}
+
+.resp-sous {
+  font-size: 0.8rem;
+  color: var(--texte-doux);
+  margin-bottom: 0.8rem;
+}
+
+.resp-cercle {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  background: var(--bleu-pale);
+  border: 2.5px solid var(--bleu-light);
+  margin: 0 auto 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--bleu);
+  cursor: pointer;
+  transition: transform 5s ease-in-out, background 0.5s;
+  will-change: transform;
+}
+.resp-cercle.inspire { transform: scale(1.45); background: #D8E9F5; }
+.resp-cercle.expire  { transform: scale(0.78); background: var(--bleu-pale); }
+
+.resp-msg {
+  font-size: 0.88rem;
+  color: var(--texte-doux);
+  font-style: italic;
+  min-height: 1.5em;
+  margin-bottom: 0.7rem;
+}
+
+.resp-cycles {
+  font-size: 0.78rem;
+  color: var(--bleu);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  min-height: 1.2em;
+}
+
+.btn-resp {
+  padding: 0.5rem 1.6rem;
+  border-radius: 50px;
+  border: 1.5px solid var(--bleu);
+  background: var(--bleu-pale);
+  color: var(--bleu);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-resp:hover, .btn-resp:active { background: var(--bleu); color: white; }
+
+/* ─── MOMENTS DIFFICILES ─── */
+.alerte-bloc {
+  background: linear-gradient(135deg, var(--violet-pale), var(--bleu-pale));
+  border: 1px solid var(--violet-light);
+  border-radius: 16px;
+  padding: 1.2rem;
+  margin-bottom: 0.9rem;
+}
+
+.badge-alerte {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--violet);
+  color: white;
+  border-radius: 50px;
+  padding: 0.22rem 0.75rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+/* ─── GRILLE ─── */
+.grille-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.mini-carte {
+  border-radius: 14px;
+  padding: 1rem 0.9rem;
+  border: 1px solid transparent;
+  text-align: center;
+}
+
+.mini-ico { font-size: 1.5rem; margin-bottom: 0.35rem; }
+.mini-titre {
+  font-family: 'Lora', serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  line-height: 1.35;
+}
+.mini-desc { font-size: 0.75rem; color: var(--texte-doux); line-height: 1.5; }
+
+/* ─── GRATITUDE / LUMIÈRES ─── */
+.gratitude-zone {
+  background: var(--or-pale);
+  border: 1px solid var(--or-light);
+  border-radius: 16px;
+  padding: 1.2rem;
+  margin-bottom: 0.9rem;
+}
+
+.gratitude-titre {
+  font-family: 'Lora', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #8A6010;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.compteur-badge {
+  background: var(--or);
+  color: white;
+  border-radius: 50px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.champ-gratitude {
+  width: 100%;
+  border: 1px solid var(--or-light);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.88rem;
+  background: var(--blanc);
+  color: var(--texte);
+  outline: none;
+  transition: border-color 0.2s;
+  margin-bottom: 0.55rem;
+  resize: none;
+  min-height: 60px;
+}
+.champ-gratitude:focus { border-color: var(--or); }
+
+.row-gratitude {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.select-categorie {
+  flex: 1;
+  border: 1px solid var(--or-light);
+  border-radius: 10px;
+  padding: 0.5rem 0.7rem;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem;
+  background: var(--blanc);
+  color: var(--texte);
+  outline: none;
+}
+
+.btn-ajouter {
+  background: var(--or);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 0.5rem 1.1rem;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+.btn-ajouter:active { opacity: 0.8; }
+
+.filtres-grat {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+}
+
+.filtre-btn {
+  padding: 0.22rem 0.7rem;
+  border-radius: 50px;
+  border: 1px solid var(--bordure);
+  background: var(--blanc);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--texte-doux);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filtre-btn.actif { background: var(--or); color: white; border-color: var(--or); }
+
+.liste-lumiere { list-style: none; }
+.item-lumiere {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--or-light);
+  animation: slideIn 0.25s ease;
+}
+.item-lumiere:last-child { border-bottom: none; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.item-ico { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+.item-texte { flex: 1; font-size: 0.86rem; color: var(--texte); line-height: 1.5; }
+.item-date { font-size: 0.72rem; color: var(--texte-doux); white-space: nowrap; }
+.item-suppr {
+  background: none;
+  border: none;
+  color: var(--texte-doux);
+  font-size: 0.85rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+}
+.item-lumiere:hover .item-suppr { opacity: 1; }
+
+.vide-msg {
+  text-align: center;
+  color: var(--texte-doux);
+  font-size: 0.85rem;
+  font-style: italic;
+  padding: 1.5rem 0 0.5rem;
+}
+
+.btn-effacer-tout {
+  background: none;
+  border: 1px solid var(--bordure);
+  border-radius: 50px;
+  padding: 0.3rem 0.8rem;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.75rem;
+  color: var(--texte-doux);
+  cursor: pointer;
+  margin-top: 0.8rem;
+  transition: all 0.2s;
+  display: none;
+}
+.btn-effacer-tout:hover { border-color: var(--rose); color: var(--rose); }
+.btn-effacer-tout.visible { display: inline-block; }
+
+/* ─── JOURNAL SEMAINE ─── */
+.semaine-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 1rem;
+}
+
+.jour-case {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: var(--blanc);
+  border: 1.5px solid var(--bordure);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--texte-doux);
+  gap: 2px;
+}
+
+.jour-case.a-lumiere {
+  background: var(--or-pale);
+  border-color: var(--or-light);
+  color: #8A6010;
+}
+
+.jour-case-num { font-size: 0.85rem; font-weight: 700; }
+
+/* ─── FOOTER ─── */
+.footer {
+  text-align: center;
+  padding: 2rem 1rem calc(1.5rem + var(--safe-bottom));
+  border-top: 1px solid var(--bordure);
+  font-size: 0.8rem;
+  color: var(--texte-doux);
+  line-height: 1.7;
+}
+
+.footer a {
+  color: var(--texte-doux);
+  text-decoration: none;
+}
+
+.footer a:hover { color: var(--rose); }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed;
+  bottom: calc(1.5rem + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--texte);
+  color: white;
+  border-radius: 50px;
+  padding: 0.6rem 1.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 90vw;
+}
+.toast.visible { transform: translateX(-50%) translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (min-width: 480px) {
+  .couverture { padding-top: calc(3rem + var(--safe-top)); }
+  .titre-app { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- COUVERTURE -->
+<header class="couverture" role="banner">
+  <svg class="soleil-couverture" width="72" height="72" viewBox="0 0 80 80" aria-hidden="true">
+    <circle cx="40" cy="40" r="18" fill="#E8837A" opacity="0.85"/>
+    <circle cx="40" cy="40" r="23" fill="none" stroke="#D4A043" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <g stroke="#D4A043" stroke-width="2" stroke-linecap="round">
+      <line x1="40" y1="6" x2="40" y2="14"/>
+      <line x1="40" y1="66" x2="40" y2="74"/>
+      <line x1="6" y1="40" x2="14" y2="40"/>
+      <line x1="66" y1="40" x2="74" y2="40"/>
+      <line x1="15" y1="15" x2="21" y2="21"/>
+      <line x1="59" y1="59" x2="65" y2="65"/>
+      <line x1="65" y1="15" x2="59" y2="21"/>
+      <line x1="21" y1="59" x2="15" y2="65"/>
+    </g>
+    <circle cx="40" cy="40" r="10" fill="#F5C4BF"/>
+  </svg>
+  <h1 class="titre-app">Petit Manuel de Lumière</h1>
+  <p class="sous-titre-app">Rituels, pensées &amp; ancrages pour traverser les jours<br>avec un enfant autiste ou TDA/H</p>
+  <span class="badge-public">💛 Pour tous les parents qui font de leur mieux</span>
+</header>
+
+<!-- BANNER INSTALL PWA -->
+<div class="install-banner" id="installBanner" role="alert">
+  <span>📲 Ajoute l'app sur ton écran d'accueil pour l'avoir toujours avec toi</span>
+  <button class="btn-install" id="btnInstall">Installer</button>
+  <button class="btn-fermer-banner" id="btnFermerBanner" aria-label="Fermer">✕</button>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav-fixe" role="navigation" aria-label="Chapitres du manuel">
+  <button class="btn-nav actif" id="nav-rituels"   onclick="afficher('rituels', '#E8837A')">🌅 Rituels</button>
+  <button class="btn-nav"       id="nav-pensees"   onclick="afficher('pensees', '#9B7DB8')">💭 Pensées</button>
+  <button class="btn-nav"       id="nav-ancrages"  onclick="afficher('ancrages', '#6B9E7A')">⚓ Ancrages</button>
+  <button class="btn-nav"       id="nav-crise"     onclick="afficher('crise', '#9B7DB8')">🌊 Moments difficiles</button>
+  <button class="btn-nav"       id="nav-lumiere"   onclick="afficher('lumiere', '#D4A043')">✨ Mes lumières</button>
+</nav>
+
+<main class="contenu" id="contenu-principal">
+
+  <!-- ══ RITUELS ══ -->
+  <section id="rituels" class="chapitre visible" aria-label="Rituels">
+    <h2 class="titre-chapitre" style="color:#E8837A">🌅 Les rituels qui ancrent</h2>
+    <p class="intro-chapitre">Des petits gestes répétés créent de la sécurité — pour vous deux. Pas besoin d'être parfaits, juste présents.</p>
+
+    <p class="section-label">Pour le matin</p>
+
+    <div class="carte carte-or">
+      <p class="carte-titre">☀️ Les 3 premières minutes</p>
+      <ul class="etapes">
+        <li><span class="num">1</span> Avant l'écran : poser les deux pieds par terre, sentir le sol sous soi.</li>
+        <li><span class="num">2</span> Une grande inspiration, un long souffle.</li>
+        <li><span class="num">3</span> Se dire tout bas : <em>« Je n'ai pas à tout gérer maintenant. »</em></li>
+      </ul>
+    </div>
+
+    <div class="carte carte-rose">
+      <p class="carte-titre">🌸 Le réveil de votre enfant — avec douceur</p>
+      <p>Entrez doucement, allumez progressivement. Dites son prénom d'abord — attendez qu'il soit vraiment là avant de parler de la journée. <strong>Le contact physique doux avant les mots.</strong></p>
+    </div>
+
+    <div class="accordeon">
+      <div class="acc-entete" onclick="toggleAcc(this)" role="button" aria-expanded="false">
+        <span>🍵 La minute rien qu'à vous — thé, café, silence</span>
+        <span class="acc-fleche" aria-hidden="true">▼</span>
+      </div>
+      <div class="acc-corps" role="region">
+        Pendant que votre boisson chauffe, ne faites <em>rien d'autre</em>. Tenez la tasse, sentez la chaleur dans vos paumes. C'est votre ancrage quotidien. Vous n'avez pas à mériter ce moment — il vous appartient.
+      </div>
+    </div>
+
+    <div class="accordeon">
+      <div class="acc-entete" onclick="toggleAcc(this)" role="button" aria-expanded="false">
+        <span>📋 Le tableau visuel du matin — la structure rassure</span>
+        <span class="acc-fleche" aria-hidden="true">▼</span>
+      </div>
+      <div class="acc-corps" role="region">
+        Un tableau avec les étapes du matin (pictogrammes ou mots) affiché à la même hauteur, au même endroit, chaque jour. La routine visuelle réduit les négociations, le stress des transitions, et les crises de début de journée. Moins d'énergie dépensée le matin = plus de réserve pour la suite.
+      </div>
+    </div>
+
+    <p class="section-label">Pour le soir</p>
+
+    <div class="carte carte-violet">
+      <p class="carte-titre">🌙 La transition du soir — protocole régulier</p>
+      <ul class="etapes">
+        <li><span class="num">1</span> 30 min avant le coucher : lumière tamisée, sons calmes, écrans éteints.</li>
+        <li><span class="num">2</span> Rituel identique chaque soir — l'ordre fixe est sécurisant.</li>
+        <li><span class="num">3</span> Une phrase rituelle : <em>« La journée est finie. Tu peux te reposer. »</em></li>
+        <li><span class="num">4</span> Contact doux : main dans la main, ou main dans le dos.</li>
+      </ul>
+    </div>
+
+    <div class="carte carte-vert">
+      <p class="carte-titre">🍃 Votre rituel de dépose du soir</p>
+      <p>Quand votre enfant est endormi, choisissez un geste symbolique : fermer une porte, éteindre une bougie, noter 3 mots de ce que vous lâchez. <strong>Vous n'emportez pas le poids de demain ce soir.</strong></p>
+    </div>
+
+    <div class="accordeon">
+      <div class="acc-entete" onclick="toggleAcc(this)" role="button" aria-expanded="false">
+        <span>🛁 Le soin du corps — rappel d'existence</span>
+        <span class="acc-fleche" aria-hidden="true">▼</span>
+      </div>
+      <div class="acc-corps" role="region">
+        Un geste d'attention à votre corps, même petit : une crème sur les mains, les cheveux brossés, les pieds dans l'eau chaude. Ces 5 minutes disent à votre système nerveux : <em>tu es en sécurité, je prends soin de toi.</em> Ce n'est pas du luxe — c'est de la survie.
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PENSÉES ══ -->
+  <section id="pensees" class="chapitre" aria-label="Pensées apaisantes">
+    <h2 class="titre-chapitre" style="color:#9B7DB8">💭 Pensées pour tenir debout</h2>
+    <p class="intro-chapitre">À lire quand le doute monte. À relire autant de fois que nécessaire. Ces mots sont vrais.</p>
+
+    <div class="pensee" style="background:var(--rose-pale);border:1px solid var(--rose-light)">
+      <p class="pensee-texte" style="color:#8A3A30">« Je ne dois pas être un parent parfait. Je dois être suffisamment bon·ne — et je le suis. »</p>
+      <p class="pensee-label" style="color:var(--rose)">Rappel fondamental</p>
+    </div>
+
+    <div class="pensee" style="background:var(--or-pale);border:1px solid var(--or-light)">
+      <p class="pensee-texte" style="color:#7A5A00">« Ses troubles ne sont pas un échec de mon amour. Mon amour est réel et il le ressent. »</p>
+      <p class="pensee-label" style="color:var(--or)">Vérité du cœur</p>
+    </div>
+
+    <div class="pensee" style="background:var(--vert-pale);border:1px solid var(--vert-light)">
+      <p class="pensee-texte" style="color:#2A5A3A">« Aujourd'hui difficile ne veut pas dire demain impossible. »</p>
+      <p class="pensee-label" style="color:var(--vert)">Rappel d'espoir</p>
+    </div>
+
+    <div class="pensee" style="background:var(--bleu-pale);border:1px solid var(--bleu-light)">
+      <p class="pensee-texte" style="color:#2A4A6A">« Je n'ai pas à traverser ça seul·e. Demander de l'aide est un acte de courage. »</p>
+      <p class="pensee-label" style="color:var(--bleu)">Pour les jours lourds</p>
+    </div>
+
+    <div class="pensee" style="background:var(--violet-pale);border:1px solid var(--violet-light)">
+      <p class="pensee-texte" style="color:#4A2A6A">« Il m'a choisi comme parent. Et je fais de mon mieux, chaque jour, avec ce que j'ai. »</p>
+      <p class="pensee-label" style="color:var(--violet)">Douceur profonde</p>
+    </div>
+
+    <div class="pensee" style="background:var(--rose-pale);border:1px solid var(--rose-light)">
+      <p class="pensee-texte" style="color:#8A3A30">« Ce que je vis est intense. Mes émotions ont le droit d'exister. Je ne suis pas trop fragile. »</p>
+      <p class="pensee-label" style="color:var(--rose)">Validation de soi</p>
+    </div>
+
+    <div class="pensee" style="background:var(--or-pale);border:1px solid var(--or-light)">
+      <p class="pensee-texte" style="color:#7A5A00">« Je construis quelque chose de vrai, malgré tout ce que je porte. »</p>
+      <p class="pensee-label" style="color:var(--or)">Votre force en marche</p>
+    </div>
+
+    <p class="section-label">Phrases pour votre enfant</p>
+
+    <div class="grille-2">
+      <div class="mini-carte" style="background:var(--rose-pale);border:1px solid var(--rose-light)">
+        <div class="mini-ico">🤗</div>
+        <p class="mini-titre" style="color:#C05A50">« Tu es en sécurité avec moi. »</p>
+        <p class="mini-desc">À dire doucement, en le tenant</p>
+      </div>
+      <div class="mini-carte" style="background:var(--bleu-pale);border:1px solid var(--bleu-light)">
+        <div class="mini-ico">🌊</div>
+        <p class="mini-titre" style="color:#3D6A94">« Tes émotions passent comme des vagues. »</p>
+        <p class="mini-desc">Pour les moments intenses</p>
+      </div>
+      <div class="mini-carte" style="background:var(--vert-pale);border:1px solid var(--vert-light)">
+        <div class="mini-ico">⭐</div>
+        <p class="mini-titre" style="color:#3D7050">« Tu m'appartiens et je t'appartiens. »</p>
+        <p class="mini-desc">Lien sûr, toujours vrai</p>
+      </div>
+      <div class="mini-carte" style="background:var(--or-pale);border:1px solid var(--or-light)">
+        <div class="mini-ico">✋</div>
+        <p class="mini-titre" style="color:#9A6E1A">« Je suis là, je ne pars pas. »</p>
+        <p class="mini-desc">La constance rassure</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ANCRAGES ══ -->
+  <section id="ancrages" class="chapitre" aria-label="Ancrages">
+    <h2 class="titre-chapitre" style="color:#6B9E7A">⚓ Les ancrages — revenir ici</h2>
+    <p class="intro-chapitre">Quand tout part dans tous les sens, ces ancrages vous ramènent dans votre corps, dans l'instant présent.</p>
+
+    <p class="section-label">Pour vous — régulation parentale</p>
+
+    <div class="ancrage">
+      <span class="ancrage-ico">👐</span>
+      <div>
+        <p class="ancrage-titre">Le 5-4-3-2-1</p>
+        <p class="ancrage-desc">5 choses vues · 4 touchées · 3 entendues · 2 senties · 1 goûtée. Puissant contre le débordement émotionnel.</p>
+        <div class="tags"><span class="tag tag-crise">Crise</span><span class="tag tag-toujours">Toujours</span></div>
+      </div>
+    </div>
+
+    <div class="ancrage">
+      <span class="ancrage-ico">🌊</span>
+      <div>
+        <p class="ancrage-titre">L'eau froide sur les poignets</p>
+        <p class="ancrage-desc">30 secondes d'eau froide sur l'intérieur des poignets. Coupe le circuit d'alerte du système nerveux. Simple, rapide, efficace.</p>
+        <div class="tags"><span class="tag tag-crise">Moment difficile</span></div>
+      </div>
+    </div>
+
+    <div class="ancrage">
+      <span class="ancrage-ico">🦶</span>
+      <div>
+        <p class="ancrage-titre">Les pieds sur le sol</p>
+        <p class="ancrage-desc">Pieds à plat, de préférence nus. Sentez vraiment le contact. Dites intérieurement : <em>« Je suis là, je suis ancré·e. »</em></p>
+        <div class="tags"><span class="tag tag-toujours">Toujours</span></div>
+      </div>
+    </div>
+
+    <div class="ancrage">
+      <span class="ancrage-ico">🎵</span>
+      <div>
+        <p class="ancrage-titre">La chanson-ancre</p>
+        <p class="ancrage-desc">Choisissez <em>une</em> chanson qui vous ramène à vous-même. Créez une playlist « SOS ». La musique régule le système nerveux en quelques secondes.</p>
+        <div class="tags"><span class="tag tag-toujours">Toujours</span></div>
+      </div>
+    </div>
+
+    <div class="ancrage">
+      <span class="ancrage-ico">✍️</span>
+      <div>
+        <p class="ancrage-titre">La phrase du lâcher-prise</p>
+        <p class="ancrage-desc">Écrivez et lisez à voix haute : <em>« Je fais de mon mieux avec ce que j'ai aujourd'hui. »</em> Ça change quelque chose dans le corps.</p>
+        <div class="tags"><span class="tag tag-soir">Soir</span></div>
+      </div>
+    </div>
+
+    <!-- RESPIRATION -->
+    <div class="resp-widget">
+      <p class="resp-titre">🌬️ Respiration cohérente cardiaque</p>
+      <p class="resp-sous">5 sec inspiration · 5 sec expiration · Régule le système nerveux en 3 min</p>
+      <div class="resp-cercle" id="cerclResp" onclick="demarrerResp()" role="button" aria-label="Lancer la respiration guidée">Toucher</div>
+      <p class="resp-msg" id="respMsg">Appuyez pour commencer</p>
+      <p class="resp-cycles" id="respCycles"></p>
+      <button class="btn-resp" id="btnResp" onclick="demarrerResp()">▶ Commencer</button>
+    </div>
+
+    <p class="section-label">Pour votre enfant — ancrages sensoriels</p>
+
+    <div class="ancrage">
+      <span class="ancrage-ico">🧸</span>
+      <div>
+        <p class="ancrage-titre">L'objet de régulation</p>
+        <p class="ancrage-desc">Un objet textile doux, toujours accessible, toujours au même endroit. Ne pas le retirer en punition — c'est un outil thérapeutique, pas un privilège.</p>
+      </div>
+    </div>
+
+    <div class="ancrage">
+      <span class="ancrage-ico">🏠</span>
+      <div>
+        <p class="ancrage-titre">Le coin calme</p>
+        <p class="ancrage-desc">Un espace dédié avec coussin, lumière douce, objets sensoriels. Un refuge où il choisit d'aller — pas une punition. La différence est fondamentale.</p>
+      </div>
+    </div>
+
+    <div class="ancrage">
+      <span class="ancrage-ico">🤲</span>
+      <div>
+        <p class="ancrage-titre">La pression proprioceptive</p>
+        <p class="ancrage-desc">Couverture lestée, ou mains fermes sur les épaules et le dos. La pression profonde apaise le système nerveux de nombreux enfants neuroatypiques.</p>
+      </div>
+    </div>
+
+    <div class="ancrage">
+      <span class="ancrage-ico">🌬️</span>
+      <div>
+        <p class="ancrage-titre">Souffler ensemble</p>
+        <p class="ancrage-desc">Soufflez sur une plume, dans une paille, ou sur la paume de votre main. L'expiration longue active le frein parasympathique — chez vous deux.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MOMENTS DIFFICILES ══ -->
+  <section id="crise" class="chapitre" aria-label="Moments difficiles">
+    <h2 class="titre-chapitre" style="color:#9B7DB8">🌊 Dans les moments difficiles</h2>
+    <p class="intro-chapitre">Ce n'est pas de la faiblesse — c'est de la traversée. Vous avez le droit de ne pas bien aller. Voilà ce qui peut aider.</p>
+
+    <div class="alerte-bloc">
+      <span class="badge-alerte">🚨 Quand vous sentez l'explosion venir</span>
+      <ul class="etapes">
+        <li><span class="num" style="background:var(--violet)">1</span> Posez-vous physiquement : asseyez-vous, posez les mains à plat sur une surface froide.</li>
+        <li><span class="num" style="background:var(--violet)">2</span> Dites à voix basse : <em>« Je ne suis pas en danger. Mon corps réagit fort, mais je suis en sécurité. »</em></li>
+        <li><span class="num" style="background:var(--violet)">3</span> Si votre enfant est en sécurité : créez une distance physique et respirez avant d'agir.</li>
+        <li><span class="num" style="background:var(--violet)">4</span> Faites la respiration 5-5 (onglet Ancrages).</li>
+      </ul>
+    </div>
+
+    <div class="accordeon">
+      <div class="acc-entete" onclick="toggleAcc(this)" role="button" aria-expanded="false">
+        <span>😤 Pendant la crise de votre enfant</span>
+        <span class="acc-fleche" aria-hidden="true">▼</span>
+      </div>
+      <div class="acc-corps" role="region">
+        <strong>Ne pas raisonner pendant la crise</strong> — son cortex préfrontal est inaccessible. Priorité : sa sécurité physique et la vôtre. Parlez peu, voix basse, mouvements lents. <em>« Je suis là. »</em> C'est suffisant. Après la crise, laissez passer 15–20 min de calme avant de parler doucement.
+      </div>
+    </div>
+
+    <div class="accordeon">
+      <div class="acc-entete" onclick="toggleAcc(this)" role="button" aria-expanded="false">
+        <span>💔 Quand vous vous sentez seul·e et épuisé·e</span>
+        <span class="acc-fleche" aria-hidden="true">▼</span>
+      </div>
+      <div class="acc-corps" role="region">
+        C'est réel, c'est lourd, et vous avez le droit de l'être. Dans ces moments, ne demandez pas de faire mieux — demandez-vous juste : <em>quel est le strict minimum pour tenir aujourd'hui ?</em> Mangez quelque chose. Buvez de l'eau. Asseyez-vous. Le reste peut attendre.
+      </div>
+    </div>
+
+    <div class="accordeon">
+      <div class="acc-entete" onclick="toggleAcc(this)" role="button" aria-expanded="false">
+        <span>😔 Quand la culpabilité envahit tout</span>
+        <span class="acc-fleche" aria-hidden="true">▼</span>
+      </div>
+      <div class="acc-corps" role="region">
+        La culpabilité dit que vous vous souciez. C'est une preuve d'amour, pas un verdict. Posez-vous cette question : <em>« Est-ce que je ferai différemment maintenant que je le sais ? »</em> Si oui — c'est de la croissance, pas de l'échec. La réparation existe. Vous pouvez vous réconcilier avec votre enfant et avec vous-même.
+      </div>
+    </div>
+
+    <div class="accordeon">
+      <div class="acc-entete" onclick="toggleAcc(this)" role="button" aria-expanded="false">
+        <span>🌑 Quand tout paraît trop lourd</span>
+        <span class="acc-fleche" aria-hidden="true">▼</span>
+      </div>
+      <div class="acc-corps" role="region">
+        Ce n'est pas « trop » — c'est que vous portez beaucoup avec trop peu de soutien. Notez le nom de 2 personnes que vous pourriez contacter aujourd'hui. Pas pour résoudre — juste pour ne pas être seul·e. Si vous avez besoin d'aide professionnelle : c'est un acte de courage.
+      </div>
+    </div>
+
+    <div class="carte carte-vert" style="margin-top:1.1rem">
+      <p class="carte-titre">🌿 La phrase de réparation — après la tempête</p>
+      <p>Après un moment difficile entre vous : <em>« J'ai eu un moment dur tout à l'heure. Je t'aime toujours, tout va bien maintenant. »</em> La réparation renforce le lien plus que la perfection.</p>
+    </div>
+
+    <div class="carte carte-bleu">
+      <p class="carte-titre">📞 Contacts à garder à portée</p>
+      <ul class="etapes">
+        <li><span class="num">✓</span> Un proche de confiance — même pour un simple message</li>
+        <li><span class="num">✓</span> Votre coordinateur·trice ou référent·e (MDPH, IME, SESSAD…)</li>
+        <li><span class="num">✓</span> Numéro national prévention suicide : <strong>3114</strong> (24h/24)</li>
+        <li><span class="num">✓</span> Associations de parents (Autisme France, HyperSupers TDAH France…)</li>
+        <li><span class="num">✓</span> Groupes de pairs en ligne — être compris·e par d'autres parents</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ MES LUMIÈRES ══ -->
+  <section id="lumiere" class="chapitre" aria-label="Mes lumières du jour">
+    <h2 class="titre-chapitre" style="color:#D4A043">✨ Mes lumières du jour</h2>
+    <p class="intro-chapitre">Même les jours difficiles ont de petites lumières. Les noter entraîne le cerveau à en voir davantage. Tout est sauvegardé sur votre appareil.</p>
+
+    <!-- Semaine visuelle -->
+    <div id="semaineGrid" class="semaine-grid" aria-label="Activité de la semaine"></div>
+
+    <!-- Zone de saisie -->
+    <div class="gratitude-zone">
+      <p class="gratitude-titre">
+        💛 Ajouter une lumière
+        <span class="compteur-badge" id="compteurBadge">0</span>
+      </p>
+      <textarea class="champ-gratitude" id="champGrat" placeholder="Qu'est-ce qui a été doux, beau ou courageux aujourd'hui ?" rows="2"></textarea>
+      <div class="row-gratitude">
+        <select class="select-categorie" id="categGrat" aria-label="Catégorie">
+          <option value="✦">✦ Moment doux</option>
+          <option value="💪">💪 Moment courageux</option>
+          <option value="😊">😊 Sourire / joie</option>
+          <option value="🌱">🌱 Petite victoire</option>
+          <option value="💛">💛 Lien avec mon enfant</option>
+          <option value="🙏">🙏 Gratitude</option>
+        </select>
+        <button class="btn-ajouter" onclick="ajouterLumiere()">Ajouter</button>
+      </div>
+
+      <!-- Filtres -->
+      <div class="filtres-grat" id="filtresGrat">
+        <button class="filtre-btn actif" onclick="filtrerLumieres('tout', this)">Tout</button>
+        <button class="filtre-btn" onclick="filtrerLumieres('aujourd\'hui', this)">Aujourd'hui</button>
+        <button class="filtre-btn" onclick="filtrerLumieres('semaine', this)">Cette semaine</button>
+      </div>
+
+      <!-- Liste -->
+      <ul class="liste-lumiere" id="listeLumiere" aria-live="polite"></ul>
+      <p class="vide-msg" id="videMsg">Votre première lumière vous attend 🌟</p>
+      <button class="btn-effacer-tout" id="btnEffacer" onclick="effacerTout()">Effacer tout</button>
+    </div>
+
+    <div class="carte carte-or">
+      <p class="carte-titre">✦ Le rituel des 3 lumières au coucher</p>
+      <p>Avant de fermer les yeux, nommez mentalement 3 choses : <em>une chose belle, une chose courageuse que vous avez faite, une chose pour laquelle vous êtes reconnaissant·e.</em> Même minuscules. Surtout minuscules.</p>
+    </div>
+
+    <div class="pensee" style="background:var(--or-pale);border:1px solid var(--or-light)">
+      <p class="pensee-texte" style="color:#7A5A00;font-size:1.05rem">« La lumière n'a pas besoin d'être grande pour dissiper l'obscurité. »</p>
+      <p class="pensee-label" style="color:var(--or)">Petit manuel de lumière ☀️</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Avec tendresse, pour tous les parents qui font de leur mieux 💛</p>
+  <p style="margin-top:0.4rem">
+    <a href="https://laboweb.tech" target="_blank" rel="noopener">laboweb.tech</a>
+    &nbsp;·&nbsp;
+    <a href="https://paypal.me/JohannaCastagna" target="_blank" rel="noopener">Soutenir le projet</a>
+  </p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ── NAVIGATION ──────────────────────────────────────────
+const couleurs = {
+  rituels: '#E8837A',
+  pensees: '#9B7DB8',
+  ancrages: '#6B9E7A',
+  crise: '#9B7DB8',
+  lumiere: '#D4A043'
+};
+
+function afficher(id, couleur) {
+  document.querySelectorAll('.chapitre').forEach(c => c.classList.remove('visible'));
+  document.getElementById(id).classList.add('visible');
+  document.querySelectorAll('.btn-nav').forEach(b => {
+    b.classList.remove('actif');
+    b.style.background = '';
+    b.style.borderColor = '';
+    b.style.color = '';
+  });
+  const btn = document.getElementById('nav-' + id);
+  if (btn) {
+    btn.classList.add('actif');
+    btn.style.background = couleur;
+    btn.style.borderColor = couleur;
+    btn.style.color = 'white';
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'lumiere') renderLumieres();
+}
+
+// Init couleur du 1er bouton
+(function() {
+  const b = document.getElementById('nav-rituels');
+  if (b) { b.style.background = '#E8837A'; b.style.borderColor = '#E8837A'; b.style.color = 'white'; }
+})();
+
+// ── ACCORDÉON ────────────────────────────────────────────
+function toggleAcc(entete) {
+  const corps = entete.nextElementSibling;
+  const fleche = entete.querySelector('.acc-fleche');
+  const isOpen = corps.classList.contains('ouvert');
+  corps.classList.toggle('ouvert');
+  fleche.classList.toggle('tourne');
+  entete.setAttribute('aria-expanded', !isOpen);
+}
+
+// ── RESPIRATION ──────────────────────────────────────────
+let respActive = false;
+let respTimers = [];
+let nbCycles = 0;
+
+function demarrerResp() {
+  if (respActive) {
+    stopResp();
+    return;
+  }
+  respActive = true;
+  nbCycles = 0;
+  document.getElementById('btnResp').textContent = '⏹ Arrêter';
+  document.getElementById('respCycles').textContent = '';
+  cycleResp();
+}
+
+function stopResp() {
+  respActive = false;
+  respTimers.forEach(t => clearTimeout(t));
+  respTimers = [];
+  const c = document.getElementById('cerclResp');
+  c.className = 'resp-cercle';
+  c.textContent = 'Toucher';
+  document.getElementById('respMsg').textContent = nbCycles > 0
+    ? 'Terminé ✦ Comment vous sentez-vous ?'
+    : 'Appuyez pour commencer';
+  document.getElementById('respCycles').textContent = nbCycles > 0 ? nbCycles + ' cycle' + (nbCycles > 1 ? 's' : '') + ' complété' + (nbCycles > 1 ? 's' : '') : '';
+  document.getElementById('btnResp').textContent = '▶ Recommencer';
+}
+
+function cycleResp() {
+  if (!respActive) return;
+  const c = document.getElementById('cerclResp');
+  const msg = document.getElementById('respMsg');
+  c.className = 'resp-cercle inspire';
+  c.textContent = '↑';
+  msg.textContent = 'Inspirez doucement… (5 sec)';
+  respTimers.push(setTimeout(() => {
+    if (!respActive) return;
+    c.className = 'resp-cercle expire';
+    c.textContent = '↓';
+    msg.textContent = 'Soufflez lentement… (5 sec)';
+    respTimers.push(setTimeout(() => {
+      if (!respActive) return;
+      nbCycles++;
+      document.getElementById('respCycles').textContent = nbCycles + ' cycle' + (nbCycles > 1 ? 's' : '');
+      cycleResp();
+    }, 5000));
+  }, 5000));
+}
+
+// ── LOCALSTORAGE / LUMIÈRES ──────────────────────────────
+const CLE = 'manuel_lumieres_v2';
+let filtreActif = 'tout';
+
+function chargerLumieres() {
+  try {
+    return JSON.parse(localStorage.getItem(CLE)) || [];
+  } catch { return []; }
+}
+
+function sauvegarder(data) {
+  try { localStorage.setItem(CLE, JSON.stringify(data)); } catch(e) {}
+}
+
+function ajouterLumiere() {
+  const champ = document.getElementById('champGrat');
+  const val = champ.value.trim();
+  if (!val) { champ.focus(); return; }
+  const categ = document.getElementById('categGrat').value;
+  const data = chargerLumieres();
+  data.unshift({
+    id: Date.now(),
+    texte: val,
+    icone: categ,
+    date: new Date().toISOString()
+  });
+  sauvegarder(data);
+  champ.value = '';
+  champ.focus();
+  renderLumieres();
+  updateSemaine();
+  showToast('Lumière ajoutée ✦');
+}
+
+function supprimerLumiere(id) {
+  const data = chargerLumieres().filter(l => l.id !== id);
+  sauvegarder(data);
+  renderLumieres();
+  updateSemaine();
+}
+
+function effacerTout() {
+  if (!confirm('Effacer toutes vos lumières ?')) return;
+  sauvegarder([]);
+  renderLumieres();
+  updateSemaine();
+}
+
+function filtrerLumieres(filtre, btn) {
+  filtreActif = filtre;
+  document.querySelectorAll('.filtre-btn').forEach(b => b.classList.remove('actif'));
+  btn.classList.add('actif');
+  renderLumieres();
+}
+
+function renderLumieres() {
+  const data = chargerLumieres();
+  const liste = document.getElementById('listeLumiere');
+  const vide = document.getElementById('videMsg');
+  const compteur = document.getElementById('compteurBadge');
+  const btnEff = document.getElementById('btnEffacer');
+
+  const now = new Date();
+  const debutSemaine = new Date(now);
+  debutSemaine.setDate(now.getDate() - now.getDay());
+  debutSemaine.setHours(0,0,0,0);
+
+  const filtered = data.filter(l => {
+    const d = new Date(l.date);
+    if (filtreActif === 'aujourd\'hui') {
+      return d.toDateString() === now.toDateString();
+    }
+    if (filtreActif === 'semaine') {
+      return d >= debutSemaine;
+    }
+    return true;
+  });
+
+  compteur.textContent = data.length;
+  liste.innerHTML = '';
+
+  if (!filtered.length) {
+    vide.style.display = 'block';
+    btnEff.classList.remove('visible');
+    return;
+  }
+
+  vide.style.display = 'none';
+  btnEff.classList.add('visible');
+
+  filtered.forEach(l => {
+    const li = document.createElement('li');
+    li.className = 'item-lumiere';
+    const d = new Date(l.date);
+    const dateStr = d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+    li.innerHTML = `
+      <span class="item-ico">${l.icone}</span>
+      <span class="item-texte">${escHtml(l.texte)}</span>
+      <span class="item-date">${dateStr}</span>
+      <button class="item-suppr" onclick="supprimerLumiere(${l.id})" aria-label="Supprimer">✕</button>
+    `;
+    liste.appendChild(li);
+  });
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function updateSemaine() {
+  const grid = document.getElementById('semaineGrid');
+  if (!grid) return;
+  const data = chargerLumieres();
+  const jours = ['D','L','M','M','J','V','S'];
+  const now = new Date();
+  grid.innerHTML = '';
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(now);
+    d.setDate(now.getDate() - i);
+    const dateStr = d.toDateString();
+    const aLumiere = data.some(l => new Date(l.date).toDateString() === dateStr);
+    const isToday = i === 0;
+    const div = document.createElement('div');
+    div.className = 'jour-case' + (aLumiere ? ' a-lumiere' : '');
+    div.setAttribute('title', d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' }));
+    div.innerHTML = `<span class="jour-case-num">${d.getDate()}</span><span>${jours[d.getDay()]}</span>${isToday ? '<span style="font-size:0.6rem">auj.</span>' : ''}`;
+    if (aLumiere) div.setAttribute('aria-label', 'Lumières enregistrées le ' + d.toLocaleDateString('fr-FR'));
+    grid.appendChild(div);
+  }
+}
+
+// ── TOAST ────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('visible');
+  setTimeout(() => t.classList.remove('visible'), 2500);
+}
+
+// ── PWA INSTALL ──────────────────────────────────────────
+let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const banner = document.getElementById('installBanner');
+  if (banner && !localStorage.getItem('pwa_dismissed')) {
+    banner.classList.add('visible');
+  }
+});
+
+document.getElementById('btnInstall').addEventListener('click', () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(r => {
+    if (r.outcome === 'accepted') showToast('Application installée ✦');
+    deferredPrompt = null;
+    document.getElementById('installBanner').classList.remove('visible');
+  });
+});
+
+document.getElementById('btnFermerBanner').addEventListener('click', () => {
+  document.getElementById('installBanner').classList.remove('visible');
+  localStorage.setItem('pwa_dismissed', '1');
+});
+
+// ── SERVICE WORKER ───────────────────────────────────────
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+// ── KEYBOARD ─────────────────────────────────────────────
+document.getElementById('champGrat').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) ajouterLumiere();
+});
+
+// ── INIT ─────────────────────────────────────────────────
+renderLumieres();
+updateSemaine();
+</script>
+</body>
+</html>
